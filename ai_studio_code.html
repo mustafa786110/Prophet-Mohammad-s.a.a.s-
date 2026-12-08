@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prophet Muhammad · حضرت محمد، پیامبر مهربانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #EEF4F1;
+      --bg-header: #FAF5E8;
+      --bg-card: #FFFFFF;
+      --emerald: #195B48;
+      --emerald-light: #257A62;
+      --gold: #C69D53;
+      --gold-soft: #F7EEDB;
+      --blue-accent: #4E81A8;
+      --text-main: #1F2937;
+      --text-muted: #5F6C7B;
+      --border-soft: #E2E8E5;
+      --shadow: 0 10px 30px rgba(25, 91, 72, 0.08);
+      --highlight-bg: #FFFBEB;
+    }
+
+    body.dark {
+      --bg-page: #111917;
+      --bg-header: #1A2421;
+      --bg-card: #1F2B27;
+      --emerald: #3FA989;
+      --emerald-light: #52C4A2;
+      --gold: #D9B166;
+      --gold-soft: #2B271D;
+      --blue-accent: #6CA4CF;
+      --text-main: #F1F5F3;
+      --text-muted: #A3B3AD;
+      --border-soft: #2E3D38;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --highlight-bg: #27352E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .de-font {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Top Toolbar */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--emerald);
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      background: var(--emerald);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+
+    .btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .btn.primary { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn.primary:hover { background: var(--emerald-light); color: #fff; }
+    .btn.gold { background: var(--gold-soft); border-color: var(--gold); color: var(--text-main); }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 20px auto 120px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    /* Setup Banner */
+    .setup-banner {
+      background: linear-gradient(135deg, var(--gold-soft), var(--bg-card));
+      border: 1.5px dashed var(--gold);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .setup-banner.hidden { display: none; }
+    .setup-banner p { font-size: 0.9rem; line-height: 1.6; }
+
+    /* Control Strip */
+    .controls-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .seg-btn.active {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(25, 91, 72, 0.25);
+    }
+
+    /* Book Card */
+    .book-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-soft);
+    }
+
+    .book-header {
+      background: var(--bg-header);
+      border-bottom: 3px solid var(--gold);
+      padding: 14px 24px 16px;
+      text-align: center;
+    }
+
+    .bismillah {
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header-titles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .title-de {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .chapter-num {
+      background: var(--emerald);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .title-fa {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Illustration Area */
+    .illustration-wrap {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #d9ece4 0%, #f5ebd6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    body.dark .illustration-wrap {
+      background: linear-gradient(135deg, #1b312a 0%, #2b261c 100%);
+    }
+
+    #pdfCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .illustration-placeholder {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--emerald);
+      max-width: 520px;
+    }
+
+    .illustration-placeholder .emoji { font-size: 3rem; margin-bottom: 10px; display: block; }
+    .illustration-placeholder p { font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6; }
+
+    /* Cover Special */
+    .cover-hero {
+      padding: 36px 24px;
+      text-align: center;
+      background: var(--bg-page);
+    }
+    .cover-hero h1.de-font { font-size: 2.2rem; color: var(--emerald); text-align: center; margin-bottom: 6px; }
+    .cover-hero h2 { font-size: 1.8rem; color: var(--emerald); margin-bottom: 6px; }
+    .cover-hero .salawat { color: var(--gold); font-size: 1.05rem; margin-bottom: 18px; }
+    .cover-pill {
+      display: inline-block;
+      background: var(--emerald);
+      color: #fff;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    /* Sentence Cards */
+    .sentences-area {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg-page);
+    }
+
+    .sentence-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 16px 20px;
+      border: 1px solid var(--border-soft);
+      border-right: 5px solid var(--emerald);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+      transition: transform 0.2s, background 0.25s, box-shadow 0.25s;
+    }
+
+    .sentence-card:nth-child(2) { border-right-color: var(--gold); }
+    .sentence-card:nth-child(3) { border-right-color: var(--blue-accent); }
+    .sentence-card:nth-child(4) { border-right-color: var(--emerald); }
+    .sentence-card:nth-child(5) { border-right-color: var(--gold); }
+
+    .sentence-de {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.55;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.25s;
+    }
+
+    .sentence-fa {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.8;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.25s;
+    }
+
+    .speaking-de .sentence-de { background: var(--highlight-bg); box-shadow: inset 3px 0 0 var(--emerald); }
+    .speaking-fa .sentence-fa { background: var(--highlight-bg); box-shadow: inset -3px 0 0 var(--gold); }
+
+    .hidden-lang { display: none !important; }
+
+    .reveal-fa-btn {
+      margin-top: 6px;
+      background: var(--bg-page);
+      border: 1px dashed var(--gold);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Fact Grid (Page 35) */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .fact-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--gold);
+    }
+
+    /* Footer inside book */
+    .book-footer {
+      padding: 12px 24px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Sticky Audio Player */
+    .player-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 24px rgba(0,0,0,0.08);
+      padding: 10px 16px;
+      z-index: 50;
+    }
+
+    .player-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 7px;
+      background: var(--bg-page);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .play-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .play-main-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(25, 91, 72, 0.3);
+      transition: transform 0.15s;
+    }
+    .play-main-btn:hover { transform: scale(1.06); }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      color: var(--emerald);
+    }
+
+    /* Modals / Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 20px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--emerald);
+      background: var(--bg-page);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+    .dropzone.dragover { background: var(--gold-soft); }
+
+    .file-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+
+    .slot-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      color: var(--text-muted);
+    }
+    .slot-status.ready { background: #D1FAE5; color: #065F46; }
+
+    /* TOC List */
+    .toc-search {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-bottom: 6px;
+    }
+    .toc-item:hover { background: var(--bg-page); }
+    .toc-item.active { background: var(--gold-soft); border-color: var(--gold); }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover { border-color: var(--emerald); }
+    .quiz-option.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; font-weight: 700; }
+    .quiz-option.wrong { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+
+    @media (max-width: 640px) {
+      .header-titles { flex-direction: column; align-items: stretch; text-align: center; }
+      .title-de { justify-content: center; }
+      .sentences-area { padding: 14px; }
+      .sentence-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">📖</div>
+        <div>
+          <div>پیامبر مهربانی</div>
+          <div class="de-font" style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Prophet Muhammad · Deutsch & فارسی</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn gold" onclick="openModal('mediaModal')">🎧 فایل‌های صوتی و PDF</button>
+        <button class="btn" onclick="openModal('tocModal')">📑 فهرست (<span id="tocPageNum">1</span>/37)</button>
+        <button class="btn" onclick="openQuiz()">⭐ آزمونک کودکان</button>
+        <button class="btn" id="bookmarkBtn" onclick="toggleBookmark()" title="نشانک‌گذاری صفحه">☆</button>
+        <button class="btn" onclick="toggleDark()" title="حالت شب">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Setup Reminder Banner -->
+    <div class="setup-banner" id="setupBanner">
+      <p>
+        <strong>برای شنیدن صدای اصلی داستان و دیدن تصاویر کتاب:</strong>
+        ۴ فایل صوتی و فایل PDF کتاب را با یک کلیک بارگذاری کنید (بدون نیاز به اینترنت، همه‌چیز در مرورگر خودتان اجرا می‌شود).
+      </p>
+      <button class="btn primary" onclick="openModal('mediaModal')">انتخاب فایل‌های PDF و صوتی</button>
+    </div>
+
+    <!-- Language & Display Controls -->
+    <div class="controls-strip">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">🔊 زبان صدا:</span>
+        <div class="seg-group" id="audioLangGroup">
+          <button class="seg-btn active" data-audiomode="both" onclick="setAudioMode('both')">هر دو (آلمانی ← فارسی)</button>
+          <button class="seg-btn" data-audiomode="de" onclick="setAudioMode('de')">فقط آلمانی</button>
+          <button class="seg-btn" data-audiomode="fa" onclick="setAudioMode('fa')">فقط فارسی</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">👁 متن صفحه:</span>
+        <div class="seg-group" id="textLangGroup">
+          <button class="seg-btn active" data-textmode="both" onclick="setTextMode('both')">دوزبانه</button>
+          <button class="seg-btn" data-textmode="de" onclick="setTextMode('de')">فقط آلمانی</button>
+          <button class="seg-btn" data-textmode="fa" onclick="setTextMode('fa')">فقط فارسی</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Storybook Page Card -->
+    <article class="book-card" id="bookCard">
+      <div class="book-header" id="bookHeader">
+        <div class="bismillah">بسم الله الرحمن الرحیم</div>
+        <div class="header-titles">
+          <div class="title-de de-font">
+            <span class="chapter-num" id="chapterBadge" style="display:none;">01</span>
+            <span id="titleDe">Prophet Muhammad</span>
+          </div>
+          <div class="title-fa" id="titleFa">حضرت محمد، پیامبر مهربانی</div>
+        </div>
+      </div>
+
+      <div id="coverExtra" class="cover-hero" style="display:none;">
+        <h1 class="de-font">Prophet Muhammad</h1>
+        <h2>حضرت محمد، پیامبر مهربانی</h2>
+        <div class="salawat">صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ</div>
+        <p class="de-font" style="text-align:center;color:var(--text-muted);font-weight:700;">Eine Bildergeschichte für Kinder</p>
+        <p style="color:var(--text-muted);margin-top:4px;">یک داستان تصویری برای کودکان</p>
+        <div class="cover-pill">Deutsch + فارسی</div>
+      </div>
+
+      <div class="illustration-wrap" id="illustrationWrap">
+        <canvas id="pdfCanvas" style="display:none;"></canvas>
+        <div class="illustration-placeholder" id="imgPlaceholder">
+          <span class="emoji">🕌✨</span>
+          <strong>تصویر صفحه <span id="placeholderPageNum">1</span></strong>
+          <p>برای نمایش تصاویر نقاشی‌شدهٔ اصلی کتاب، فایل PDF کتاب را از دکمه «فایل‌های صوتی و PDF» در بالا انتخاب کنید.</p>
+        </div>
+      </div>
+
+      <div class="sentences-area" id="sentencesArea"></div>
+
+      <div class="book-footer">
+        <span class="de-font" style="font-weight:700;">Muhammad · Deutsch & فارسی</span>
+        <span>صفحه <strong id="footerPageNum">01</strong> از 37</span>
+      </div>
+    </article>
+  </main>
+
+  <!-- Sticky Audio Player -->
+  <footer class="player-dock">
+    <div class="player-inner">
+      <div class="progress-row">
+        <span id="timeCurrent">00:00</span>
+        <div class="progress-bar" id="progressBar" onclick="seekWithinPage(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="timeTotal">00:00</span>
+      </div>
+
+      <div class="player-controls">
+        <div class="play-cluster">
+          <button class="btn" onclick="prevPage()" title="صفحه قبل (→)">◀ قبلی</button>
+          <button class="play-main-btn" id="playBtn" onclick="togglePlay()" title="پخش / توقف (Space)">▶</button>
+          <button class="btn" onclick="nextPage()" title="صفحه بعد (←)">بعدی ▶</button>
+          <span class="status-pill" id="playerStatus">آماده پخش</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="speedBtn" onclick="cycleSpeed()">سرعت: 1x</button>
+          <button class="btn" id="autoNextBtn" onclick="toggleAutoNext()">⏭ ورق خودکار: روشن</button>
+          <button class="btn" id="ttsBtn" onclick="speakWithBrowserTTS()" title="خوانش ماشینی در صورت نبود فایل صوتی">🗣 خوانش ماشینی</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Media Loader Modal -->
+  <div class="modal-backdrop" id="mediaModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🎧 بارگذاری فایل‌های صوتی و PDF کتاب</h3>
+        <button class="btn" onclick="closeModal('mediaModal')">✕ بستن</button>
+      </div>
+
+      <div class="dropzone" id="multiDropzone" onclick="document.getElementById('multiFileInput').click()">
+        <div style="font-size:1.8rem;margin-bottom:6px;">📂</div>
+        <strong>فایل PDF و ۴ فایل صوتی را اینجا بکشید یا کلیک کنید</strong>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">
+          برنامه به طور خودکار نوع فایل (PDF یا صوت آلمانی/فارسی) را بر اساس مدت‌زمان و نام فایل تشخیص می‌دهد؛ همچنین می‌توانید در پایین هر فایل را جداگانه انتخاب کنید.
+        </p>
+        <input type="file" id="multiFileInput" multiple accept=".pdf,audio/*" style="display:none;" onchange="handleMultiFiles(this.files)">
+      </div>
+
+      <div class="file-slot">
+        <div><strong>📄 فایل PDF کتاب</strong> (برای نمایش تصاویر اصلی)</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slot-status" id="status-pdf">انتخاب نشده</span>
+          <label class="btn" style="padding:4px 10px;">انتخاب<input type="file" accept=".pdf" hidden onchange="assignSingleFile('pdf', this.files[0])"></label>
+        </div>
+      </div>
+
+      <div class="file-slot">
+        <div><strong>🇩🇪 صوت آلمانی – بخش ۱</strong> (صفحه ۱ تا ۱۸ · حدود ۴:۱۵)</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slot-status" id="status-de1">انتخاب نشده</span>
+          <label class="btn" style="padding:4px 10px;">انتخاب<input type="file" accept="audio/*" hidden onchange="assignSingleFile('de1', this.files[0])"></label>
+        </div>
+      </div>
+
+      <div class="file-slot">
+        <div><strong>🇩🇪 صوت آلمانی – بخش ۲</strong> (صفحه ۱۹ تا ۳۶ · حدود ۴:۵۵)</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slot-status" id="status-de2">انتخاب نشده</span>
+          <label class="btn" style="padding:4px 10px;">انتخاب<input type="file" accept="audio/*" hidden onchange="assignSingleFile('de2', this.files[0])"></label>
+        </div>
+      </div>
+
+      <div class="file-slot">
+        <div><strong>🇮🇷 صوت فارسی – بخش ۱</strong> (صفحه ۱ تا ۱۸ · حدود ۴:۳۵)</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slot-status" id="status-fa1">انتخاب نشده</span>
+          <label class="btn" style="padding:4px 10px;">انتخاب<input type="file" accept="audio/*" hidden onchange="assignSingleFile('fa1', this.files[0])"></label>
+        </div>
+      </div>
+
+      <div class="file-slot">
+        <div><strong>🇮🇷 صوت فارسی – بخش ۲</strong> (صفحه ۱۹ تا ۳۶ · حدود ۵:۱۵)</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="slot-status" id="status-fa2">انتخاب نشده</span>
+          <label class="btn" style="padding:4px 10px;">انتخاب<input type="file" accept="audio/*" hidden onchange="assignSingleFile('fa2', this.files[0])"></label>
+        </div>
+      </div>
+
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:12px;line-height:1.6;">
+        💡 نکته برای انتشار آنلاین: اگر این فایل HTML را روی هاست قرار می‌دهید، کافی است فایل‌ها را با نام‌های
+        <code dir="ltr">book.pdf, de1.mp3, de2.mp3, fa1.mp3, fa2.mp3</code> در پوشه <code dir="ltr">media/</code> کنار این فایل بگذارید تا به صورت خودکار بارگذاری شوند.
+      </p>
+    </div>
+  </div>
+
+  <!-- Table of Contents Modal -->
+  <div class="modal-backdrop" id="tocModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📑 فهرست فصل‌های داستان</h3>
+        <button class="btn" onclick="closeModal('tocModal')">✕ بستن</button>
+      </div>
+      <input type="text" class="toc-search" id="tocSearch" placeholder="جستجو به فارسی یا آلمانی... (مثلاً: غدیر، Mekka، نماز)" oninput="renderTOC()">
+      <div id="tocList"></div>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⭐ مسابقه: چه یاد گرفتی؟</h3>
+        <button class="btn" onclick="closeModal('quizModal')">✕ بستن</button>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== COMPLETE 37-PAGE DATA + EXACT TIMESTAMPS ====================
+    const PAGES = [
+      {
+        p: 1, ch: null, type: 'cover',
+        deTitle: "Prophet Muhammad", faTitle: "حضرت محمد، پیامبر مهربانی",
+        deStart: 0, deEnd: 5, faStart: 0, faEnd: 10,
+        crop: { top: 0.22, bottom: 0.78 },
+        items: [
+          { de: "Prophet Muhammad · Eine Bildergeschichte für Kinder", fa: "حضرت محمد (ص)، پیامبر مهربانی · یک داستان تصویری برای کودکان" }
+        ]
+      },
+      {
+        p: 2, ch: null,
+        deTitle: "Komm, wir lesen zusammen!", faTitle: "بیا با هم بخوانیم!",
+        deStart: 5, deEnd: 21, faStart: 10, faEnd: 26,
+        items: [
+          { de: "Wir lernen das Leben des Propheten Muhammad kennen.", fa: "با زندگی حضرت محمد، پیامبر خدا، آشنا می‌شویم." },
+          { de: "Lies einen deutschen Satz. Darunter steht die Bedeutung auf Persisch.", fa: "یک جملهٔ آلمانی بخوان؛ معنی فارسی همان جمله درست زیر آن است." },
+          { de: "Schau dir auch die Bilder an. Was entdeckst du?", fa: "به تصویرها هم نگاه کن. چه چیزهایی پیدا می‌کنی؟" }
+        ]
+      },
+      {
+        p: 3, ch: "01",
+        deTitle: "Ein Kind in Mekka", faTitle: "کودکی در مکه",
+        deStart: 21, deEnd: 36, faStart: 26, faEnd: 40,
+        items: [
+          { de: "Muhammad wurde in der Stadt Mekka geboren.", fa: "حضرت محمد در شهر مکه به دنیا آمد." },
+          { de: "Seine Mutter hieß Amina, sein Vater hieß Abdullah.", fa: "نام مادرش آمنه و نام پدرش عبدالله بود." },
+          { de: "Später wurde er der letzte Prophet Gottes.", fa: "او بعدها آخرین پیامبر خدا شد." }
+        ]
+      },
+      {
+        p: 4, ch: "02",
+        deTitle: "Ein liebevoller Großvater", faTitle: "پدربزرگی مهربان",
+        deStart: 36, deEnd: 51, faStart: 40, faEnd: 55,
+        items: [
+          { de: "Sein Vater starb schon vor seiner Geburt.", fa: "پدرش پیش از به دنیا آمدن او از دنیا رفته بود." },
+          { de: "Als Muhammad sechs Jahre alt war, starb auch seine Mutter.", fa: "وقتی محمد شش‌ساله بود، مادرش نیز از دنیا رفت." },
+          { de: "Sein Großvater Abdul-Muttalib kümmerte sich liebevoll um ihn.", fa: "پدربزرگش عبدالمطلب با مهربانی از او مراقبت کرد." }
+        ]
+      },
+      {
+        p: 5, ch: "03",
+        deTitle: "Ein neues Zuhause", faTitle: "خانه‌ای پر از محبت",
+        deStart: 51, deEnd: 66, faStart: 55, faEnd: 71,
+        items: [
+          { de: "Zwei Jahre später starb auch sein Großvater.", fa: "دو سال بعد، پدربزرگش نیز از دنیا رفت." },
+          { de: "Sein Onkel Abu Talib und Fatima bint Asad nahmen ihn auf.", fa: "عمویش ابوطالب و فاطمه بنت اسد او را به خانهٔ خود بردند." },
+          { de: "Sie waren die Eltern von Ali, Muhammads Cousin.", fa: "آنها پدر و مادر علی، پسرعموی محمد، بودند." }
+        ]
+      },
+      {
+        p: 6, ch: "04",
+        deTitle: "Die Menschen brauchen Hilfe", faTitle: "مردم به راهنمایی نیاز دارند",
+        deStart: 66, deEnd: 82, faStart: 71, faEnd: 87,
+        items: [
+          { de: "Damals beteten viele Menschen in Mekka Götzen an.", fa: "آن زمان بسیاری از مردم مکه بت‌ها را می‌پرستیدند." },
+          { de: "Es gab viel Streit. Arme Menschen und Mädchen litten oft.", fa: "جنگ و دعوا زیاد بود؛ فقیران و دختران بسیار رنج می‌بردند." },
+          { de: "Viele Menschen konnten weder lesen noch schreiben.", fa: "بسیاری از مردم خواندن و نوشتن نمی‌دانستند." }
+        ]
+      },
+      {
+        p: 7, ch: "05",
+        deTitle: "Muhammad, der Vertrauenswürdige", faTitle: "محمد امین",
+        deStart: 82, deEnd: 97, faStart: 87, faEnd: 100,
+        items: [
+          { de: "Muhammad wurde erwachsen. Er war ehrlich und zuverlässig.", fa: "محمد بزرگ شد. او راست‌گو و قابل‌اعتماد بود." },
+          { de: "Die Menschen nannten ihn schon früh „Al-Amin“.", fa: "مردم از همان جوانی به او «امین» می‌گفتند." },
+          { de: "Das bedeutet: Man kann ihm vertrauen.", fa: "یعنی کسی که می‌توان به او اعتماد کرد." }
+        ]
+      },
+      {
+        p: 8, ch: "06",
+        deTitle: "Gott wählt seinen Propheten", faTitle: "خدا پیامبرش را برمی‌گزیند",
+        deStart: 97, deEnd: 111, faStart: 100, faEnd: 115,
+        items: [
+          { de: "Gott wählte Muhammad zu seinem Gesandten.", fa: "خدا محمد را به پیامبری برگزید." },
+          { de: "Ein Gesandter bringt den Menschen Gottes Botschaft.", fa: "پیامبر، پیام خدا را به مردم می‌رساند." },
+          { de: "Muhammad sollte die Menschen zu dem einen Gott rufen.", fa: "محمد باید مردم را به پرستش خدای یگانه دعوت می‌کرد." }
+        ]
+      },
+      {
+        p: 9, ch: "07",
+        deTitle: "Der Koran: Gottes Botschaft", faTitle: "قرآن؛ پیام خدا",
+        deStart: 111, deEnd: 127, faStart: 115, faEnd: 130,
+        items: [
+          { de: "Gott offenbarte Muhammad den Koran über 23 Jahre hinweg.", fa: "خدا قرآن را در طول ۲۳ سال بر حضرت محمد نازل کرد." },
+          { de: "Der Koran ist das heilige Buch der Muslime.", fa: "قرآن، کتاب آسمانی مسلمانان است." },
+          { de: "Die Botschaft des Propheten ist für alle Menschen da.", fa: "پیام پیامبر برای همهٔ مردم جهان است." }
+        ]
+      },
+      {
+        p: 10, ch: "08",
+        deTitle: "Die ersten Gläubigen", faTitle: "نخستین ایمان‌آورندگان",
+        deStart: 127, deEnd: 140, faStart: 130, faEnd: 144,
+        items: [
+          { de: "Seine Frau Khadidscha glaubte an ihn.", fa: "همسرش خدیجه به او ایمان آورد." },
+          { de: "Auch Ali glaubte an ihn und folgte ihm.", fa: "علی نیز به او ایمان آورد و از او پیروی کرد." },
+          { de: "Sie waren die erste Frau und der erste Mann im Islam.", fa: "آن دو، نخستین زن و مردی بودند که اسلام را پذیرفتند." }
+        ]
+      },
+      {
+        p: 11, ch: "09",
+        deTitle: "Kleine, stille Treffen", faTitle: "دیدارهای کوچک و پنهانی",
+        deStart: 140, deEnd: 155, faStart: 144, faEnd: 160,
+        items: [
+          { de: "In den ersten drei Jahren lud er die Menschen heimlich ein.", fa: "در سه سال نخست، او مردم را پنهانی به اسلام دعوت می‌کرد." },
+          { de: "Einige junge und arme Menschen nahmen den Islam an.", fa: "گروهی از جوانان و نیازمندان اسلام را پذیرفتند." },
+          { de: "Sie beteten heimlich, weil sie Angst vor ihren Gegnern hatten.", fa: "آنها از ترس مخالفان، پنهانی نماز می‌خواندند." }
+        ]
+      },
+      {
+        p: 12, ch: "10",
+        deTitle: "Die Einladung wird öffentlich", faTitle: "دعوت آشکار می‌شود",
+        deStart: 155, deEnd: 170, faStart: 160, faEnd: 175,
+        items: [
+          { de: "Dann sollte Muhammad seine Verwandten offen einladen.", fa: "سپس محمد مأمور شد خویشاوندانش را آشکارا دعوت کند." },
+          { de: "Er erzählte ihnen von Gott und vom Islam.", fa: "او با آنها دربارهٔ خدا و اسلام سخن گفت." },
+          { de: "Geduldig lud er auch die anderen Menschen in Mekka ein.", fa: "او با صبر و حوصله، دیگر مردم مکه را هم دعوت کرد." }
+        ]
+      },
+      {
+        p: 13, ch: "11",
+        deTitle: "Geduldig trotz Ablehnung", faTitle: "صبوری در برابر مخالفت",
+        deStart: 170, deEnd: 183, faStart: 175, faEnd: 191,
+        items: [
+          { de: "Viele Menschen wollten seine Botschaft nicht annehmen.", fa: "بسیاری از مردم نمی‌خواستند پیام او را بپذیرند." },
+          { de: "Manche verspotteten ihn und nannten ihn einen Lügner.", fa: "بعضی او را مسخره می‌کردند و دروغ‌گو می‌نامیدند." },
+          { de: "Obwohl sie ihn als ehrlich kannten, hörten sie nicht auf ihn.", fa: "با آنکه راست‌گویی او را می‌شناختند، به حرفش گوش نمی‌دادند." }
+        ]
+      },
+      {
+        p: 14, ch: "12",
+        deTitle: "Das Wunder des Mondes", faTitle: "معجزهٔ شکافته‌شدن ماه",
+        deStart: 183, deEnd: 198, faStart: 191, faEnd: 207,
+        items: [
+          { de: "Das Buch erzählt: Einige Menschen verlangten ein Wunder.", fa: "در کتاب آمده است: گروهی از مردم از او معجزه خواستند." },
+          { de: "Mit Gottes Erlaubnis zeigte der Prophet den geteilten Mond.", fa: "پیامبر به اجازهٔ خدا، ماه را به صورت دو نیمه نشان داد." },
+          { de: "Doch auch danach glaubten ihm manche Menschen nicht.", fa: "اما پس از آن نیز بعضی از مردم به او ایمان نیاوردند." }
+        ]
+      },
+      {
+        p: 15, ch: "13",
+        deTitle: "Eine schwere Zeit", faTitle: "روزهای دشوار",
+        deStart: 198, deEnd: 212, faStart: 207, faEnd: 225,
+        items: [
+          { de: "Die Gegner machten dem Propheten und seinen Freunden das Leben schwer.", fa: "مخالفان، زندگی را برای پیامبر و یارانش دشوار می‌کردند." },
+          { de: "Sie beschimpften und verletzten sie. Manche wurden eingesperrt.", fa: "به آنها ناسزا می‌گفتند و آزارشان می‌دادند؛ بعضی هم زندانی شدند." },
+          { de: "Schließlich mussten die Muslime Mekka verlassen.", fa: "سرانجام مسلمانان ناچار شدند مکه را ترک کنند." }
+        ]
+      },
+      {
+        p: 16, ch: "14",
+        deTitle: "Auf dem Weg nach Medina", faTitle: "در راه مدینه",
+        deStart: 212, deEnd: 225, faStart: 225, faEnd: 239,
+        items: [
+          { de: "Der Prophet und seine Anhänger zogen nach Medina.", fa: "پیامبر و پیروانش به سوی مدینه رفتند." },
+          { de: "Diesen Umzug nennt man „Hidschra“, die Auswanderung.", fa: "این سفر و کوچ را «هجرت» می‌نامند." },
+          { de: "Mit der Hidschra beginnt die islamische Zeitrechnung.", fa: "آغاز تقویم هجری مسلمانان، سال این هجرت است." }
+        ]
+      },
+      {
+        p: 17, ch: "15",
+        deTitle: "Ein herzliches Willkommen", faTitle: "استقبالی پر از مهربانی",
+        deStart: 225, deEnd: 238, faStart: 239, faEnd: 256,
+        items: [
+          { de: "Die Menschen in Medina freuten sich über ihre Ankunft.", fa: "مردم مدینه از آمدن آنها خوشحال شدند." },
+          { de: "Sie nahmen den Propheten und seine Anhänger freundlich auf.", fa: "آنها با مهربانی از پیامبر و پیروانش پذیرایی کردند." },
+          { de: "Hier konnten die Muslime gemeinsam neu anfangen.", fa: "مسلمانان توانستند در این شهر زندگی تازه‌ای را آغاز کنند." }
+        ]
+      },
+      {
+        p: 18, ch: "16",
+        deTitle: "Eine Gemeinschaft entsteht", faTitle: "ساختن جامعه‌ای تازه",
+        deStart: 238, deEnd: null, faStart: 256, faEnd: null,
+        items: [
+          { de: "In Medina leitete der Prophet die neue muslimische Gemeinschaft.", fa: "در مدینه، پیامبر جامعهٔ تازهٔ مسلمانان را رهبری کرد." },
+          { de: "Die Menschen halfen ihm und unterstützten einander.", fa: "مردم به او کمک می‌کردند و پشتیبان یکدیگر بودند." },
+          { de: "So entstand dort die erste islamische Regierung.", fa: "به این ترتیب، نخستین حکومت اسلامی در مدینه شکل گرفت." }
+        ]
+      },
+      {
+        p: 19, ch: "17",
+        deTitle: "Menschen kommen zum Lernen", faTitle: "مردم برای آموختن می‌آیند",
+        deStart: 0, deEnd: 15, faStart: 0, faEnd: 17,
+        items: [
+          { de: "Menschen aus anderen Städten und Ländern kamen nach Medina.", fa: "مردم از شهرها و سرزمین‌های دیگر به مدینه می‌آمدند." },
+          { de: "Sie wollten den Islam und den Propheten kennenlernen.", fa: "آنها می‌خواستند با اسلام و پیامبر آشنا شوند." },
+          { de: "Viele waren von seinem guten Verhalten beeindruckt.", fa: "رفتار خوب او بر بسیاری از مردم اثر می‌گذاشت." }
+        ]
+      },
+      {
+        p: 20, ch: "18",
+        deTitle: "Ein Gruß für die Kinder", faTitle: "سلامی برای کودکان",
+        deStart: 15, deEnd: 29, faStart: 17, faEnd: 32,
+        items: [
+          { de: "Der Prophet war freundlich zu Kindern und Erwachsenen.", fa: "پیامبر با کودکان و بزرگ‌ترها مهربان بود." },
+          { de: "Er grüßte andere oft zuerst, auch die Kinder.", fa: "او اغلب زودتر از دیگران سلام می‌کرد؛ حتی به بچه‌ها." },
+          { de: "Er behandelte alle Menschen mit Respekt.", fa: "او با همهٔ مردم با احترام رفتار می‌کرد." }
+        ]
+      },
+      {
+        p: 21, ch: "19",
+        deTitle: "Helfen macht Freude", faTitle: "شادیِ کمک به دیگران",
+        deStart: 29, deEnd: 44, faStart: 32, faEnd: 48,
+        items: [
+          { de: "Der Prophet half anderen, auch wenn es Mühe machte.", fa: "پیامبر به دیگران کمک می‌کرد، حتی اگر زحمت داشت." },
+          { de: "Er war gastfreundlich und begegnete den Menschen mit einem Lächeln.", fa: "او مهمان‌نواز بود و با لبخند با مردم روبه‌رو می‌شد." },
+          { de: "Die Menschen konnten seine Freundlichkeit selbst erleben.", fa: "مردم مهربانی او را از نزدیک می‌دیدند." }
+        ]
+      },
+      {
+        p: 22, ch: "20",
+        deTitle: "Ehrlich und friedlich", faTitle: "راست‌گویی و آشتی",
+        deStart: 44, deEnd: 59, faStart: 48, faEnd: 65,
+        items: [
+          { de: "Muhammad sagte die Wahrheit und redete nicht schlecht über andere.", fa: "محمد راست می‌گفت و پشت سر دیگران بدگویی نمی‌کرد." },
+          { de: "Er mochte keinen Streit und half den Menschen gern.", fa: "او دعوا را دوست نداشت و با خوش‌رویی به مردم کمک می‌کرد." },
+          { de: "Er war auch humorvoll und brachte Freude in den Alltag.", fa: "او شوخ‌طبع هم بود و به زندگی مردم شادی می‌بخشید." }
+        ]
+      },
+      {
+        p: 23, ch: "21",
+        deTitle: "Die Gemeinschaft schützt sich", faTitle: "مسلمانان از خود دفاع می‌کنند",
+        deStart: 59, deEnd: 76, faStart: 65, faEnd: 84,
+        items: [
+          { de: "Auch in Medina wurden die Muslime von ihren Gegnern angegriffen.", fa: "مخالفان، مسلمانان را حتی در مدینه هم مورد حمله قرار دادند." },
+          { de: "Die Muslime mussten sich verteidigen. Ein Kampf fand bei Badr statt.", fa: "مسلمانان ناچار به دفاع شدند؛ یکی از نبردها در بدر بود." },
+          { de: "Das Buch erzählt: Gott half ihnen durch seine Engel.", fa: "در کتاب آمده است که خدا به کمک فرشتگانش آنها را یاری کرد." }
+        ]
+      },
+      {
+        p: 24, ch: "22",
+        deTitle: "Zurück nach Mekka", faTitle: "بازگشت به مکه",
+        deStart: 76, deEnd: 91, faStart: 84, faEnd: 103,
+        items: [
+          { de: "Bei Badr hatten die Gegner viel mehr Kämpfer und Ausrüstung.", fa: "در بدر، شمار جنگجویان و تجهیزات مخالفان بسیار بیشتر بود." },
+          { de: "Trotzdem gewannen die Muslime. Ihre Gemeinschaft wurde stärker.", fa: "با این حال، مسلمانان پیروز شدند و جامعهٔ آنها نیرومندتر شد." },
+          { de: "Später konnten sie auch die Stadt Mekka zurückgewinnen.", fa: "پس از مدتی، آنها توانستند شهر مکه را نیز به دست آورند." }
+        ]
+      },
+      {
+        p: 25, ch: "23",
+        deTitle: "Die letzte Pilgerreise", faTitle: "آخرین سفر حج",
+        deStart: 91, deEnd: 107, faStart: 103, faEnd: 121,
+        items: [
+          { de: "In seinen letzten Lebensmonaten reiste der Prophet noch einmal nach Mekka.", fa: "پیامبر در ماه‌های پایانی زندگی، بار دیگر به مکه سفر کرد." },
+          { de: "Er rief die Muslime auf, mit ihm die Hadsch zu machen.", fa: "او از مسلمانان خواست همراهش مراسم حج را انجام دهند." },
+          { de: "Viele Menschen nahmen an dieser besonderen Pilgerreise teil.", fa: "افراد زیادی در این سفر زیارتی ویژه شرکت کردند." }
+        ]
+      },
+      {
+        p: 26, ch: "24",
+        deTitle: "Die Familie des Propheten", faTitle: "خانوادهٔ پیامبر",
+        deStart: 107, deEnd: 121, faStart: 121, faEnd: 137,
+        items: [
+          { de: "Während der Pilgerreise sprach der Prophet über wichtige Dinge.", fa: "پیامبر در این سفر، دربارهٔ موضوع‌های مهم سخن گفت." },
+          { de: "Er erklärte den hohen Rang seiner Familie, der Ahl al-Bait.", fa: "او جایگاه والای خانواده‌اش، یعنی اهل‌بیت، را بیان کرد." },
+          { de: "Er bat die Menschen, ihnen zu folgen.", fa: "او از مردم خواست از اهل‌بیت پیروی کنند." }
+        ]
+      },
+      {
+        p: 27, ch: "25",
+        deTitle: "Die Botschaft von Ghadir", faTitle: "پیام غدیر",
+        deStart: 121, deEnd: 138, faStart: 137, faEnd: 156,
+        items: [
+          { de: "Auf dem Rückweg versammelte er die Muslime in Ghadir Chumm.", fa: "در راه بازگشت، او مسلمانان را در غدیر خم گرد هم آورد." },
+          { de: "Dort bestimmte er auf Gottes Befehl Ali zu seinem Nachfolger.", fa: "در آنجا، به فرمان خدا علی را جانشین خود معرفی کرد." },
+          { de: "Er sagte sinngemäß: Für wen ich der Führer bin, ist auch Ali der Führer.", fa: "مفهوم سخنش این بود: هر کس من رهبر اویم، علی نیز رهبر اوست." }
+        ]
+      },
+      {
+        p: 28, ch: "26",
+        deTitle: "Glückwünsche für Ali", faTitle: "تبریک به علی",
+        deStart: 138, deEnd: 151, faStart: 156, faEnd: 170,
+        items: [
+          { de: "Nach dieser Botschaft kamen die Menschen zu Imam Ali.", fa: "پس از شنیدن این پیام، مردم نزد امام علی آمدند." },
+          { de: "Sie gratulierten ihm und reichten ihm die Hand.", fa: "آنها به او تبریک گفتند و با او دست دادند." },
+          { de: "Damit zeigten sie, dass sie seine Führung annahmen.", fa: "با این کار نشان دادند که رهبری او را پذیرفته‌اند." }
+        ]
+      },
+      {
+        p: 29, ch: "27",
+        deTitle: "Der Wunsch nach Papier und Stift", faTitle: "درخواست کاغذ و قلم",
+        deStart: 151, deEnd: 166, faStart: 170, faEnd: 185,
+        items: [
+          { de: "Etwa zwei Monate nach Ghadir wurde der Prophet krank.", fa: "حدود دو ماه پس از غدیر، پیامبر بیمار شد." },
+          { de: "Er bat seine Gefährten um Papier und einen Stift.", fa: "او از یارانش کاغذ و قلم خواست." },
+          { de: "Er wollte etwas aufschreiben, das die Menschen richtig führen sollte.", fa: "او می‌خواست چیزی بنویسد که مردم را در راه درست نگه دارد." }
+        ]
+      },
+      {
+        p: 30, ch: "28",
+        deTitle: "Ein Wunsch bleibt unerfüllt", faTitle: "خواسته‌ای که انجام نشد",
+        deStart: 166, deEnd: 182, faStart: 185, faEnd: 202,
+        items: [
+          { de: "Das Buch erzählt: Einige Gefährten ließen das nicht zu.", fa: "در کتاب آمده است: بعضی از یاران اجازه ندادند این کار انجام شود." },
+          { de: "Der Prophet wollte Alis Nachfolge noch einmal bestätigen.", fa: "پیامبر می‌خواست بار دیگر جانشینی علی را تأیید کند." },
+          { de: "Darum konnte diese wichtige Botschaft nicht aufgeschrieben werden.", fa: "به همین دلیل، این پیام مهم نوشته نشد." }
+        ]
+      },
+      {
+        p: 31, ch: "29",
+        deTitle: "Vergesst das Gebet nicht", faTitle: "نماز را فراموش نکنید",
+        deStart: 182, deEnd: 196, faStart: 202, faEnd: 218,
+        items: [
+          { de: "Die Krankheit des Propheten wurde immer schwerer.", fa: "بیماری پیامبر روزبه‌روز شدیدتر می‌شد." },
+          { de: "Auch in seinen letzten Stunden erinnerte er an das Gebet.", fa: "او حتی در ساعت‌های پایانی زندگی، نماز را یادآوری می‌کرد." },
+          { de: "Seine Botschaft war: Nehmt das Gebet ernst.", fa: "پیامش این بود: نماز را جدی بگیرید." }
+        ]
+      },
+      {
+        p: 32, ch: "30",
+        deTitle: "Ein stiller Abschied", faTitle: "وداعی آرام",
+        deStart: 196, deEnd: 212, faStart: 218, faEnd: 234,
+        items: [
+          { de: "Der Prophet starb am 28. Safar im elften Jahr nach der Hidschra.", fa: "پیامبر در ۲۸ صفر سال یازدهم هجری از دنیا رفت." },
+          { de: "In seinen letzten Augenblicken war Imam Ali bei ihm.", fa: "در آخرین لحظه‌های زندگی، امام علی کنار او بود." },
+          { de: "Der Prophet ruhte mit seinem Kopf in Alis Armen.", fa: "سر پیامبر در آغوش امام علی آرام گرفته بود." }
+        ]
+      },
+      {
+        p: 33, ch: "31",
+        deTitle: "Das Haus in Medina", faTitle: "خانهٔ پیامبر در مدینه",
+        deStart: 212, deEnd: 225, faStart: 234, faEnd: 248,
+        items: [
+          { de: "Der Prophet hatte Imam Ali um die rituelle Totenwaschung gebeten.", fa: "پیامبر از امام علی خواسته بود غسل او را انجام دهد." },
+          { de: "Ali erfüllte diesen letzten Wunsch.", fa: "علی این خواستهٔ پایانی را انجام داد." },
+          { de: "Der Prophet wurde in seinem eigenen Haus begraben.", fa: "پیامبر در خانهٔ خودش به خاک سپرده شد." }
+        ]
+      },
+      {
+        p: 34, ch: "32",
+        deTitle: "Seine Botschaft bleibt", faTitle: "پیام او می‌ماند",
+        deStart: 225, deEnd: 240, faStart: 248, faEnd: 263,
+        items: [
+          { de: "Muhammad ist für Muslime der letzte Prophet Gottes.", fa: "حضرت محمد برای مسلمانان، آخرین پیامبر خداست." },
+          { de: "Seine Botschaft und der Koran sind für alle Menschen da.", fa: "پیام او و قرآن برای همهٔ مردم جهان است." },
+          { de: "Wir können von seiner Ehrlichkeit und seiner Freundlichkeit lernen.", fa: "ما می‌توانیم از راست‌گویی و مهربانی او یاد بگیریم." }
+        ]
+      },
+      {
+        p: 35, ch: null, type: 'facts',
+        deTitle: "Das weiß ich jetzt!", faTitle: "حالا می‌دانم!",
+        deStart: 240, deEnd: 269, faStart: 263, faEnd: 290,
+        items: [
+          { de: "Name: Muhammad, auch Ahmad", fa: "نام: محمد؛ نام دیگر: احمد" },
+          { de: "Geburtsort: Mekka", fa: "زادگاه: مکه" },
+          { de: "Geburt: 17. Rabi al-Awwal, im Jahr des Elefanten", fa: "تولد: ۱۷ ربیع‌الاول، در سال عام‌الفیل" },
+          { de: "Eltern: Abdullah und Amina", fa: "پدر و مادر: عبدالله و آمنه" },
+          { de: "Beiname: Al-Amin, der Vertrauenswürdige", fa: "لقب: امین؛ یعنی فرد قابل‌اعتماد" },
+          { de: "Tod: 28. Safar, 11 nach der Hidschra", fa: "وفات: ۲۸ صفر سال ۱۱ هجری" }
+        ],
+        note: { de: "Diese Angaben folgen der Darstellung im Ausgangsbuch.", fa: "این اطلاعات مطابق روایت کتاب اصلی آورده شده‌اند." }
+      },
+      {
+        p: 36, ch: null,
+        deTitle: "Drei Gedanken zum Mitnehmen", faTitle: "سه سخن برای به یاد سپردن",
+        deStart: 269, deEnd: null, faStart: 290, faEnd: null,
+        items: [
+          { de: "Ein liebevoller Blick auf die Eltern ist Gottesdienst.", fa: "نگاه مهربانانه به پدر و مادر، عبادت است." },
+          { de: "Wer eine Sünde bereut, ist wie jemand, der sie nicht getan hat.", fa: "کسی که از گناه پشیمان شود، مانند کسی است که آن را انجام نداده است." },
+          { de: "Lasst eure Häuser durch das Lesen des Korans erstrahlen.", fa: "با خواندن قرآن، خانه‌هایتان را روشن کنید." }
+        ],
+        note: { de: "Aussprüche aus dem Ausgangsbuch, sprachlich vereinfacht.", fa: "سخنان نقل‌شده در کتاب اصلی، با زبانی ساده‌تر." }
+      },
+      {
+        p: 37, ch: null, type: 'about',
+        deTitle: "Über dieses Bilderbuch", faTitle: "دربارهٔ این کتاب تصویری",
+        deStart: null, deEnd: null, faStart: null, faEnd: null,
+        items: [
+          { de: "Für Eltern und Vorlesende", fa: "برای پدر و مادر و همراهان کودک" },
+          { de: "Diese Ausgabe erzählt das bereitgestellte deutsche Buch in einfacher Sprache nach. Sie ist keine wörtliche Übersetzung. Die deutsche und die persische Fassung folgen Satz für Satz derselben Bedeutung.", fa: "این نسخه، بازنویسی ساده‌شدهٔ کتاب آلمانیِ فرستاده‌شده است و ترجمهٔ واژه‌به‌واژه نیست. جمله‌های آلمانی و فارسی، به ترتیب معنای یکسانی را بیان می‌کنند." },
+          { de: "Die religiöse Darstellung, insbesondere Ghadir und die Nachfolge Imam Alis, folgt der schiitischen Perspektive des Ausgangsbuchs. Auch die Angaben zu Geburt und Tod wurden daraus übernommen.", fa: "روایت دینی، به‌ویژه ماجرای غدیر و جانشینی امام علی، مطابق دیدگاه شیعی کتاب اصلی است. تاریخ تولد و وفات نیز از همان کتاب گرفته شده است." },
+          { de: "Die Bilder sind künstlerische Nacherzählungen. Kleidung, Orte und Nebenfiguren dienen dem Erzählen und sind keine historischen Abbildungen. Schwere Ereignisse werden behutsam dargestellt.", fa: "تصویرها بازآفرینی هنری داستان‌اند. لباس‌ها، مکان‌ها و شخصیت‌های فرعی برای روایت طراحی شده‌اند و تصویر مستند تاریخی نیستند. رویدادهای دشوار با لحنی آرام بیان شده‌اند." },
+          { de: "Vorlage: „Prophet Muhammad (s.a.a.s.)“, aus der Reihe „Lasst uns die Ahl-ul-Bait (a.s.) kennenlernen“, Band 1, Autor: Gholam Reza Heydari Abhari; Iman Verlag, Wien, 2018.", fa: "مبنای کار: جلد اول کتاب «Prophet Muhammad (s.a.a.s.)» از مجموعهٔ آشنایی با اهل‌بیت، نویسنده: غلامرضا حیدری ابهری؛ نشر ایمان، وین، ۲۰۱۸." }
+        ]
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: "حضرت محمد (ص) در کدام شهر به دنیا آمد؟ (Wo wurde Muhammad geboren?)",
+        options: ["مدینه (Medina)", "مکه (Mekka)", "غدیر خم (Ghadir Chumm)"],
+        ans: 1
+      },
+      {
+        q: "لقب پیامبر در جوانی چه بود؟ (Wie nannten ihn die Menschen früh?)",
+        options: ["امین – قابل اعتماد (Al-Amin)", "مسافر (Reisender)", "شاعر (Dichter)"],
+        ans: 0
+      },
+      {
+        q: "پس از وفات مادر و پدربزرگ، چه کسی پیامبر را به خانه خود برد؟",
+        options: ["ابوطالب و فاطمه بنت اسد", "پادشاه حبشه", "یک تاجر رومی"],
+        ans: 0
+      },
+      {
+        q: "قرآن در طول چند سال بر پیامبر نازل شد؟ (Wie lange wurde der Koran offenbart?)",
+        options: ["۳ سال", "۱۰ سال", "۲۳ سال"],
+        ans: 2
+      },
+      {
+        q: "نخستین زن و مردی که به اسلام ایمان آوردند چه کسانی بودند؟",
+        options: ["خدیجه و علی (Khadidscha & Ali)", "آمنه و عبدالله", "فاطمه و حسن"],
+        ans: 0
+      },
+      {
+        q: "هجرت پیامبر و مسلمانان به چه شهری بود که آغاز تقویم هجری شد؟",
+        options: ["بدر (Badr)", "مدینه (Medina)", "طائف (Taif)"],
+        ans: 1
+      },
+      {
+        q: "در غدیر خم، پیامبر به فرمان خدا چه کسی را جانشین خود معرفی کرد؟",
+        options: ["عبدالمطلب", "امام علی (Imam Ali)", "ابوطالب"],
+        ans: 1
+      },
+      {
+        q: "طبق سخن پیامبر در کتاب، نگاه مهربانانه به پدر و مادر چیست؟",
+        options: ["عبادت است (Gottesdienst)", "هدیه است", "ورزش است"],
+        ans: 0
+      }
+    ];
+
+    // ==================== STATE & MEDIA ====================
+    let currentPage = parseInt(localStorage.getItem('pm_last_page') || '1', 10);
+    if (currentPage < 1 || currentPage > 37) currentPage = 1;
+
+    let audioMode = 'both'; // 'both' | 'de' | 'fa'
+    let textMode = 'both';  // 'both' | 'de' | 'fa'
+    let autoNext = true;
+    let playbackRate = 1;
+    let isPlaying = false;
+    let bothPhase = 'de';   // 'de' or 'fa' during bilingual playback
+    let activeAudio = null;
+    let bookmarks = JSON.parse(localStorage.getItem('pm_bookmarks') || '[]');
+
+    const audioFiles = { de1: null, de2: null, fa1: null, fa2: null };
+    const audioEls = {
+      de1: new Audio(),
+      de2: new Audio(),
+      fa1: new Audio(),
+      fa2: new Audio()
+    };
+    let pdfDoc = null;
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('pm_dark') === '1') document.body.classList.add('dark');
+      setupDropzone();
+      setupAudioListeners();
+      tryAutoLoadServerMedia();
+      renderPage();
+    });
+
+    function setupAudioListeners() {
+      Object.entries(audioEls).forEach(([key, el]) => {
+        el.addEventListener('timeupdate', () => {
+          if (el !== activeAudio || !isPlaying) return;
+          handleAudioTick();
+        });
+        el.addEventListener('ended', () => {
+          if (el !== activeAudio || !isPlaying) return;
+          handleSegmentFinished();
+        });
+      });
+    }
+
+    async function tryAutoLoadServerMedia() {
+      if (location.protocol === 'file:') return;
+      const map = {
+        pdf: 'media/book.pdf',
+        de1: 'media/de1.mp3',
+        de2: 'media/de2.mp3',
+        fa1: 'media/fa1.mp3',
+        fa2: 'media/fa2.mp3'
+      };
+      try {
+        const res = await fetch(map.pdf, { method: 'HEAD' });
+        if (res.ok) {
+          const buf = await (await fetch(map.pdf)).arrayBuffer();
+          await loadPdfFromData(buf, 'book.pdf');
+        }
+      } catch (e) {}
+      for (const k of ['de1', 'de2', 'fa1', 'fa2']) {
+        try {
+          const r = await fetch(map[k], { method: 'HEAD' });
+          if (r.ok) {
+            audioEls[k].src = map[k];
+            audioFiles[k] = map[k];
+            markSlotReady(k, map[k]);
+          }
+        } catch (e) {}
+      }
+      updateBannerVisibility();
+    }
+
+    // ==================== FILE LOADING ====================
+    function setupDropzone() {
+      const dz = document.getElementById('multiDropzone');
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        handleMultiFiles(e.dataTransfer.files);
+      });
+    }
+
+    async function handleMultiFiles(fileList) {
+      for (const file of fileList) {
+        if (file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf') {
+          await assignSingleFile('pdf', file);
+        } else if (file.type.startsWith('audio/') || /\.(mp3|m4a|wav|ogg|aac)$/i.test(file.name)) {
+          await smartAssignAudio(file);
+        }
+      }
+    }
+
+    async function smartAssignAudio(file) {
+      const url = URL.createObjectURL(file);
+      const duration = await getAudioDuration(url);
+      const name = file.name.toLowerCase();
+
+      // Try filename hints first, then exact duration signatures of your 4 tracks
+      // DE1 ~ 255s (4:15), FA1 ~ 275s (4:35), DE2 ~ 295s (4:55), FA2 ~ 315s (5:15)
+      let slot = null;
+      if (name.includes('de') && name.includes('1')) slot = 'de1';
+      else if (name.includes('de') && name.includes('2')) slot = 'de2';
+      else if (name.includes('fa') && name.includes('1')) slot = 'fa1';
+      else if (name.includes('fa') && name.includes('2')) slot = 'fa2';
+      else if (duration > 0) {
+        if (duration < 265 && !audioFiles.de1) slot = 'de1';
+        else if (duration >= 265 && duration < 285 && !audioFiles.fa1) slot = 'fa1';
+        else if (duration >= 285 && duration < 305 && !audioFiles.de2) slot = 'de2';
+        else if (duration >= 305 && !audioFiles.fa2) slot = 'fa2';
+      }
+      if (!slot) slot = ['de1', 'de2', 'fa1', 'fa2'].find(k => !audioFiles[k]) || 'de1';
+      assignSingleFile(slot, file, url);
+    }
+
+    function getAudioDuration(url) {
+      return new Promise(resolve => {
+        const a = new Audio();
+        a.preload = 'metadata';
+        a.onloadedmetadata = () => resolve(a.duration || 0);
+        a.onerror = () => resolve(0);
+        a.src = url;
+      });
+    }
+
+    async function assignSingleFile(slot, file, existingUrl = null) {
+      if (!file) return;
+      if (slot === 'pdf') {
+        const buf = await file.arrayBuffer();
+        await loadPdfFromData(buf, file.name);
+      } else {
+        const url = existingUrl || URL.createObjectURL(file);
+        audioEls[slot].src = url;
+        audioEls[slot].playbackRate = playbackRate;
+        audioFiles[slot] = file.name;
+        markSlotReady(slot, file.name);
+      }
+      updateBannerVisibility();
+    }
+
+    function markSlotReady(slot, label) {
+      const el = document.getElementById('status-' + slot);
+      if (el) {
+        el.textContent = '✓ ' + (label.length > 18 ? label.slice(0, 16) + '…' : label);
+        el.classList.add('ready');
+      }
+    }
+
+    function updateBannerVisibility() {
+      const hasAnyAudio = audioFiles.de1 || audioFiles.de2 || audioFiles.fa1 || audioFiles.fa2;
+      if (pdfDoc && hasAnyAudio) {
+        document.getElementById('setupBanner').classList.add('hidden');
+      }
+    }
+
+    async function loadPdfFromData(arrayBuffer, name) {
+      if (!window.pdfjsLib) return;
+      pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      markSlotReady('pdf', name);
+      renderPdfIllustration(currentPage);
+    }
+
+    // ==================== RENDER PAGE ====================
+    function renderPage() {
+      const data = PAGES[currentPage - 1];
+      localStorage.setItem('pm_last_page', String(currentPage));
+
+      document.getElementById('tocPageNum').textContent = currentPage;
+      document.getElementById('footerPageNum').textContent = String(currentPage).padStart(2, '0');
+      document.getElementById('placeholderPageNum').textContent = currentPage;
+
+      // Bookmark icon
+      const bmBtn = document.getElementById('bookmarkBtn');
+      bmBtn.textContent = bookmarks.includes(currentPage) ? '★' : '☆';
+      bmBtn.style.color = bookmarks.includes(currentPage) ? 'var(--gold)' : '';
+
+      // Header
+      const badge = document.getElementById('chapterBadge');
+      if (data.ch) {
+        badge.style.display = 'inline-grid';
+        badge.textContent = data.ch;
+      } else {
+        badge.style.display = 'none';
+      }
+      document.getElementById('titleDe').textContent = data.deTitle;
+      document.getElementById('titleFa').textContent = data.faTitle;
+
+      // Cover extra
+      document.getElementById('coverExtra').style.display = data.type === 'cover' ? 'block' : 'none';
+      document.getElementById('bookHeader').style.display = data.type === 'cover' ? 'none' : 'block';
+
+      // Illustration
+      const illWrap = document.getElementById('illustrationWrap');
+      if (data.type === 'about') {
+        illWrap.style.display = 'none';
+      } else {
+        illWrap.style.display = 'flex';
+        renderPdfIllustration(currentPage);
+      }
+
+      // Sentences / Facts
+      const area = document.getElementById('sentencesArea');
+      area.innerHTML = '';
+
+      if (data.type === 'facts') {
+        const grid = document.createElement('div');
+        grid.className = 'facts-grid';
+        data.items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'fact-card';
+          card.innerHTML = buildBilingualHTML(item.de, item.fa);
+          grid.appendChild(card);
+        });
+        area.appendChild(grid);
+        if (data.note) {
+          const noteCard = document.createElement('div');
+          noteCard.className = 'sentence-card';
+          noteCard.innerHTML = buildBilingualHTML(data.note.de, data.note.fa);
+          area.appendChild(noteCard);
+        }
+      } else {
+        data.items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'sentence-card';
+          card.innerHTML = buildBilingualHTML(item.de, item.fa);
+          area.appendChild(card);
+        });
+        if (data.note) {
+          const noteDiv = document.createElement('div');
+          noteDiv.style.fontSize = '0.85rem';
+          noteDiv.style.color = 'var(--text-muted)';
+          noteDiv.style.padding = '4px 8px';
+          noteDiv.innerHTML = buildBilingualHTML(data.note.de, data.note.fa);
+          area.appendChild(noteDiv);
+        }
+      }
+
+      applyTextModeToDOM();
+      resetProgressUI();
+    }
+
+    function buildBilingualHTML(deText, faText) {
+      const revealBtn = textMode === 'de'
+        ? `<button class="reveal-fa-btn" onclick="this.previousElementSibling.classList.remove('hidden-lang');this.remove();">نمایش معنی فارسی</button>`
+        : '';
+      return `
+        <div class="sentence-de de-font">${deText}</div>
+        <div class="sentence-fa">${faText}</div>
+        ${revealBtn}
+      `;
+    }
+
+    async function renderPdfIllustration(pageNum) {
+      const canvas = document.getElementById('pdfCanvas');
+      const placeholder = document.getElementById('imgPlaceholder');
+      if (!pdfDoc || pageNum > pdfDoc.numPages) {
+        canvas.style.display = 'none';
+        placeholder.style.display = 'block';
+        return;
+      }
+
+      const page = await pdfDoc.getPage(pageNum);
+      const viewport = page.getViewport({ scale: 1.8 });
+      const offscreen = document.createElement('canvas');
+      offscreen.width = viewport.width;
+      offscreen.height = viewport.height;
+      const offCtx = offscreen.getContext('2d');
+      await page.render({ canvasContext: offCtx, viewport }).promise;
+
+      // Crop exact illustration zone of the PDF page
+      const cropInfo = PAGES[pageNum - 1].crop || { top: 0.115, bottom: 0.61 };
+      const sy = Math.floor(offscreen.height * cropInfo.top);
+      const sh = Math.floor(offscreen.height * (cropInfo.bottom - cropInfo.top));
+
+      canvas.width = offscreen.width;
+      canvas.height = sh;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(offscreen, 0, sy, offscreen.width, sh, 0, 0, offscreen.width, sh);
+
+      canvas.style.display = 'block';
+      placeholder.style.display = 'none';
+    }
+
+    // ==================== AUDIO PLAYBACK ENGINE ====================
+    function getSegmentForPage(pageNum, lang) {
+      const data = PAGES[pageNum - 1];
+      if (data.deStart === null) return null;
+      const part = pageNum <= 18 ? '1' : '2';
+      const slot = lang + part;
+      const el = audioEls[slot];
+      const start = lang === 'de' ? data.deStart : data.faStart;
+      let end = lang === 'de' ? data.deEnd : data.faEnd;
+      if (end === null && el.duration && !isNaN(el.duration)) end = el.duration;
+      return { slot, el, start, end, hasFile: !!audioFiles[slot] };
+    }
+
+    function stopAllAudio() {
+      Object.values(audioEls).forEach(el => {
+        el.pause();
+      });
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isPlaying = false;
+      activeAudio = null;
+      document.getElementById('playBtn').textContent = '▶';
+      clearLanguageHighlights();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopAllAudio();
+        document.getElementById('playerStatus').textContent = 'متوقف شد';
+      } else {
+        startPagePlayback();
+      }
+    }
+
+    function startPagePlayback() {
+      if (currentPage === 37) {
+        document.getElementById('playerStatus').textContent = 'صفحه توضیحات (بدون صدا)';
+        return;
+      }
+      stopAllAudio();
+
+      if (audioMode === 'both') {
+        bothPhase = 'de';
+        playPhase('de');
+      } else {
+        playPhase(audioMode);
+      }
+    }
+
+    function playPhase(lang) {
+      const seg = getSegmentForPage(currentPage, lang);
+      if (!seg) return;
+
+      if (!seg.hasFile) {
+        // Fallback: ask user or use browser TTS if neither file is loaded
+        const anyLoaded = audioFiles.de1 || audioFiles.de2 || audioFiles.fa1 || audioFiles.fa2;
+        if (!anyLoaded) {
+          openModal('mediaModal');
+          document.getElementById('playerStatus').textContent = 'لطفاً فایل صوتی را انتخاب کنید';
+        } else {
+          document.getElementById('playerStatus').textContent = `فایل ${lang === 'de' ? 'آلمانی' : 'فارسی'} این بخش انتخاب نشده`;
+        }
+        return;
+      }
+
+      activeAudio = seg.el;
+      activeAudio.playbackRate = playbackRate;
+      activeAudio.currentTime = seg.start;
+      activeAudio.play().then(() => {
+        isPlaying = true;
+        document.getElementById('playBtn').textContent = '⏸';
+        const label = lang === 'de' ? '🇩🇪 در حال پخش آلمانی...' : '🇮🇷 در حال پخش فارسی...';
+        document.getElementById('playerStatus').textContent = label;
+        setLanguageHighlight(lang);
+      }).catch(() => {
+        document.getElementById('playerStatus').textContent = 'خطا در پخش صوت';
+      });
+    }
+
+    function handleAudioTick() {
+      const lang = audioMode === 'both' ? bothPhase : audioMode;
+      const seg = getSegmentForPage(currentPage, lang);
+      if (!seg || !activeAudio) return;
+
+      const cur = activeAudio.currentTime;
+      const end = seg.end || activeAudio.duration || (seg.start + 15);
+      const total = Math.max(1, end - seg.start);
+      const elapsed = Math.max(0, Math.min(total, cur - seg.start));
+
+      document.getElementById('timeCurrent').textContent = formatSec(elapsed);
+      document.getElementById('timeTotal').textContent = formatSec(total);
+      document.getElementById('progressFill').style.width = ((elapsed / total) * 100) + '%';
+
+      if (seg.end !== null && cur >= seg.end - 0.12) {
+        handleSegmentFinished();
+      }
+    }
+
+    function handleSegmentFinished() {
+      if (activeAudio) activeAudio.pause();
+
+      if (audioMode === 'both' && bothPhase === 'de') {
+        bothPhase = 'fa';
+        const faSeg = getSegmentForPage(currentPage, 'fa');
+        if (faSeg && faSeg.hasFile) {
+          playPhase('fa');
+          return;
+        }
+      }
+
+      if (autoNext && currentPage < 36) {
+        currentPage++;
+        renderPage();
+        startPagePlayback();
+      } else {
+        stopAllAudio();
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('playerStatus').textContent = 'پایان صفحه';
+      }
+    }
+
+    function seekWithinPage(e) {
+      if (!activeAudio) return;
+      const lang = audioMode === 'both' ? bothPhase : audioMode;
+      const seg = getSegmentForPage(currentPage, lang);
+      if (!seg) return;
+      const end = seg.end || activeAudio.duration || (seg.start + 15);
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      activeAudio.currentTime = seg.start + ratio * (end - seg.start);
+    }
+
+    // ==================== BROWSER TTS FALLBACK ====================
+    function speakWithBrowserTTS() {
+      if (!('speechSynthesis' in window)) {
+        alert('مرورگر شما از خوانش ماشینی پشتیبانی نمی‌کند.');
+        return;
+      }
+      stopAllAudio();
+      const data = PAGES[currentPage - 1];
+      const text = data.items.map(i => audioMode === 'fa' ? i.fa : i.de).join(' . ');
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = audioMode === 'fa' ? 'fa-IR' : 'de-DE';
+      utter.rate = playbackRate;
+      document.getElementById('playerStatus').textContent = '🗣 خوانش ماشینی مرورگر';
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==================== UI CONTROLS ====================
+    function setAudioMode(mode) {
+      audioMode = mode;
+      document.querySelectorAll('#audioLangGroup .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.audiomode === mode);
+      });
+      if (isPlaying) startPagePlayback();
+    }
+
+    function setTextMode(mode) {
+      textMode = mode;
+      document.querySelectorAll('#textLangGroup .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.textmode === mode);
+      });
+      renderPage();
+    }
+
+    function applyTextModeToDOM() {
+      document.querySelectorAll('.sentence-de').forEach(el => {
+        el.classList.toggle('hidden-lang', textMode === 'fa');
+      });
+      document.querySelectorAll('.sentence-fa').forEach(el => {
+        el.classList.toggle('hidden-lang', textMode === 'de');
+      });
+    }
+
+    function setLanguageHighlight(lang) {
+      const card = document.getElementById('bookCard');
+      card.classList.remove('speaking-de', 'speaking-fa');
+      card.classList.add(lang === 'de' ? 'speaking-de' : 'speaking-fa');
+    }
+
+    function clearLanguageHighlights() {
+      document.getElementById('bookCard').classList.remove('speaking-de', 'speaking-fa');
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        const wasPlaying = isPlaying;
+        stopAllAudio();
+        currentPage--;
+        renderPage();
+        if (wasPlaying) startPagePlayback();
+      }
+    }
+
+    function nextPage() {
+      if (currentPage < 37) {
+        const wasPlaying = isPlaying;
+        stopAllAudio();
+        currentPage++;
+        renderPage();
+        if (wasPlaying && currentPage <= 36) startPagePlayback();
+      }
+    }
+
+    function goToPage(p) {
+      const wasPlaying = isPlaying;
+      stopAllAudio();
+      currentPage = p;
+      renderPage();
+      closeModal('tocModal');
+      if (wasPlaying && currentPage <= 36) startPagePlayback();
+    }
+
+    function cycleSpeed() {
+      const speeds = [1, 1.25, 0.75];
+      playbackRate = speeds[(speeds.indexOf(playbackRate) + 1) % speeds.length];
+      document.getElementById('speedBtn').textContent = `سرعت: ${playbackRate}x`;
+      if (activeAudio) activeAudio.playbackRate = playbackRate;
+    }
+
+    function toggleAutoNext() {
+      autoNext = !autoNext;
+      document.getElementById('autoNextBtn').textContent = `⏭ ورق خودکار: ${autoNext ? 'روشن' : 'خاموش'}`;
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('pm_dark', document.body.classList.contains('dark') ? '1' : '0');
+    }
+
+    function toggleBookmark() {
+      if (bookmarks.includes(currentPage)) {
+        bookmarks = bookmarks.filter(x => x !== currentPage);
+      } else {
+        bookmarks.push(currentPage);
+      }
+      localStorage.setItem('pm_bookmarks', JSON.stringify(bookmarks));
+      renderPage();
+    }
+
+    function resetProgressUI() {
+      document.getElementById('timeCurrent').textContent = '00:00';
+      document.getElementById('timeTotal').textContent = '00:00';
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('playerStatus').textContent = 'آماده پخش';
+    }
+
+    function formatSec(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+    }
+
+    // ==================== MODALS: TOC & QUIZ ====================
+    function openModal(id) {
+      if (id === 'tocModal') renderTOC();
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function renderTOC() {
+      const q = (document.getElementById('tocSearch').value || '').trim().toLowerCase();
+      const list = document.getElementById('tocList');
+      list.innerHTML = '';
+
+      PAGES.forEach(item => {
+        const hay = `${item.faTitle} ${item.deTitle} ${item.items.map(x => x.fa + ' ' + x.de).join(' ')}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+
+        const div = document.createElement('div');
+        div.className = 'toc-item' + (item.p === currentPage ? ' active' : '');
+        const star = bookmarks.includes(item.p) ? ' ★' : '';
+        div.innerHTML = `
+          <div>
+            <strong>${item.ch ? item.ch + ' · ' : ''}${item.faTitle}${star}</strong>
+            <div class="de-font" style="font-size:0.8rem;color:var(--text-muted);">${item.deTitle}</div>
+          </div>
+          <span style="font-size:0.82rem;color:var(--emerald);font-weight:700;">صفحه ${item.p}</span>
+        `;
+        div.onclick = () => goToPage(item.p);
+        list.appendChild(div);
+      });
+    }
+
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function openQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+      openModal('quizModal');
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById('quizBody');
+      if (quizIndex >= QUIZ_DATA.length) {
+        const stars = '⭐'.repeat(Math.max(1, Math.round((quizScore / QUIZ_DATA.length) * 5)));
+        body.innerHTML = `
+          <div style="text-align:center;padding:24px 10px;">
+            <div style="font-size:2.4rem;margin-bottom:8px;">${stars}</div>
+            <h3>آفرین! مسابقه تمام شد</h3>
+            <p style="margin:10px 0 18px;font-size:1.05rem;">امتیاز شما: <strong>${quizScore}</strong> از <strong>${QUIZ_DATA.length}</strong></p>
+            <button class="btn primary" onclick="openQuiz()">دوباره بازی کن</button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = QUIZ_DATA[quizIndex];
+      body.innerHTML = `
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">سؤال ${quizIndex + 1} از ${QUIZ_DATA.length}</div>
+        <h4 style="margin-bottom:14px;line-height:1.7;">${q.q}</h4>
+        <div id="quizOptions"></div>
+      `;
+      const opts = document.getElementById('quizOptions');
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const all = opts.querySelectorAll('.quiz-option');
+          all.forEach(b => b.disabled = true);
+          if (idx === q.ans) {
+            btn.classList.add('correct');
+            quizScore++;
+          } else {
+            btn.classList.add('wrong');
+            all[q.ans].classList.add('correct');
+          }
+          setTimeout(() => {
+            quizIndex++;
+            renderQuizQuestion();
+          }, 950);
+        };
+        opts.appendChild(btn);
+      });
+    }
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+      else if (e.code === 'ArrowLeft') nextPage();
+      else if (e.code === 'ArrowRight') prevPage();
+    });
+  </script>
+</body>
+</html>
